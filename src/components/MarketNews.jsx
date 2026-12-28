@@ -43,7 +43,7 @@ export default function MarketNews() {
   if (loading) {
     return (
       <section className="py-20 bg-white">
-        <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center">
             <RefreshCw className="w-8 h-8 text-primary-600 animate-spin" />
             <span className="ml-2 text-gray-600">Loading market data...</span>
@@ -80,7 +80,7 @@ export default function MarketNews() {
 
           <div className="space-y-4">
             {news.length === 0 && (
-              <div className="text-gray-500 text-sm">No news available right now. Try Refresh.</div>
+              <div className="card text-center text-gray-500 text-sm py-10">No news available right now. Try Refresh.</div>
             )}
             {news.map((article) => (
               <div key={article.id} className="card hover:shadow-lg transition-shadow duration-200">

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import { Menu, X, Phone } from 'lucide-react';
 import { CONTACT } from '../utils/constants';
 import ThemeToggle from './ThemeToggle';
@@ -8,6 +9,7 @@ import ThemeToggle from './ThemeToggle';
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,25 +34,30 @@ export default function Navbar() {
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       isScrolled ? 'bg-white shadow-lg' : 'bg-white/90 backdrop-blur'
     }`}>
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
             <span className="bg-[#022445] rounded-lg px-1.5 py-1">
               <Image src="/logo-mark.png" alt="" width={117} height={44} priority className="h-6 sm:h-10 w-auto" />
             </span>
-            <span className="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">
+            <span className="text-base sm:text-lg font-bold text-gray-900 whitespace-nowrap">
               Sharada Financial
             </span>
           </Link>
 
-          {/* Desktop Navigation - Evenly Spaced */}
-          <div className="hidden xl:flex items-center flex-1 justify-evenly max-w-5xl mx-auto">
+          {/* Desktop Navigation */}
+          <div className="hidden xl:flex flex-1 items-center justify-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 whitespace-nowrap text-sm lg:text-base"
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={`px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                  pathname === item.href
+                    ? 'bg-primary-50 text-primary-600'
+                    : 'text-gray-700 hover:text-primary-600 hover:bg-gray-100'
+                }`}
               >
                 {item.name}
               </Link>
@@ -58,23 +65,24 @@ export default function Navbar() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden xl:flex items-center space-x-4 flex-shrink-0">
+          <div className="hidden xl:flex items-center gap-2 flex-shrink-0">
             <Link
               href={CONTACT.PHONE_HREF}
-              className="flex items-center space-x-1 text-gray-600 hover:text-primary-600 transition-colors duration-200"
+              aria-label={`Call ${CONTACT.PHONE_DISPLAY}`}
+              title={CONTACT.PHONE_DISPLAY}
+              className="p-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-gray-100 transition-colors duration-200"
             >
-              <Phone className="w-4 h-4" />
-              <span className="text-sm">{CONTACT.PHONE_DISPLAY}</span>
+              <Phone className="w-5 h-5" />
             </Link>
             <button
               onClick={() => window.open('https://angel-one.onelink.me/Wjgr/3mc0nam3', '_blank')}
-              className="btn-primary"
+              className="btn-primary text-sm whitespace-nowrap"
             >
               Open Demat Account
             </button>
           </div>
 
-          <div className="flex items-center gap-1 xl:ml-3">
+          <div className="flex items-center gap-1 xl:ml-2">
             <ThemeToggle />
             {/* Mobile menu button */}
             <button

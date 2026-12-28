@@ -11,7 +11,7 @@ export default function About() {
 
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="flex flex-col items-center mb-6">
             <GrowthLogo className="mb-4" size={150} />

@@ -95,7 +95,7 @@ export default function Services() {
 
   return (
     <section className="py-20 bg-gray-50">
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Our Financial Services
@@ -106,12 +106,12 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {services.map((service) => (
             <div
               key={service.id}
               id={service.anchor}
-              className="scroll-mt-20 card hover:shadow-xl transition-all duration-300 cursor-pointer group"
+              className="scroll-mt-20 card w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] hover:shadow-xl transition-all duration-300 cursor-pointer group"
               onClick={() => setSelectedService(service)}
             >
               <div className="flex items-start space-x-4 mb-4">

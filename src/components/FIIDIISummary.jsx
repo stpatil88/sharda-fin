@@ -53,7 +53,7 @@ export default function FIIDIISummary() {
   if (loading) {
     return (
       <section className="py-16 bg-white">
-        <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
             <p className="mt-2 text-gray-600">Loading FII/DII data...</p>

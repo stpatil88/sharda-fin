@@ -14,7 +14,9 @@
   background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; min-height: 100vh;
 }
 .tb h1, .tb h2 { margin: 0; letter-spacing: -0.01em; }
-.tb .tb-body { padding: 14px; }
+.tb .tb-body { padding: 14px; max-width: 80rem; margin: 0 auto; }
+@media (min-width: 640px) { .tb .tb-body { padding: 14px 24px; } }
+@media (min-width: 1024px) { .tb .tb-body { padding: 14px 32px; } }
 .tb .strip { border-bottom: 1px solid var(--line); }
 .tb .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .tb .up { color: var(--up); } .tb .down { color: var(--down); } .tb .flat { color: var(--text-2); } .tb .warn { color: var(--warn); }

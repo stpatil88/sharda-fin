@@ -25,7 +25,7 @@ const PHOTOS = [
 export default function MarketGallery() {
   return (
     <section className="py-12 bg-white">
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
         {PHOTOS.map((photo) => (
           <figure key={photo.src} className="relative h-64 lg:h-80 rounded-xl overflow-hidden shadow-lg group">
             <Image

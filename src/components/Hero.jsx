@@ -37,7 +37,7 @@ export default function Hero() {
   ].map((item) => ({ ...item, quote: quotes?.[item.key] }));
 
   return (
-    <section className="relative min-h-screen flex items-center gradient-bg overflow-hidden">
+    <section className="relative gradient-bg overflow-hidden">
       {/* Stock ticker photo, kept faint so the text stays readable */}
       <Image
         src="https://images.unsplash.com/photo-1648275913341-7973ae7bc9b3"
@@ -55,15 +55,15 @@ export default function Hero() {
         <div className="absolute -bottom-8 left-20 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
       </div>
 
-      <div className="relative max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
                 Empowering Smart
                 <span className="text-gradient block">Investments</span>
-                <span className="text-gray-700">& Financial Awareness</span>
+                <span className="text-gray-700 block">& Financial Awareness</span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed">
                 Get live market data, expert insights, and comprehensive financial services 

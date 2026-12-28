@@ -76,7 +76,7 @@ export default function BlockDeals() {
 
   return (
     <div className="p-6">
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-3">

@@ -132,7 +132,7 @@ export default function FDCalculator() {
               min="1"
               max={tenureType === 'years' ? 20 : 240}
               step="1"
-              className="flex-1 pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary-500 focus:border-transparent"
+              className="flex-1 min-w-0 pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary-500 focus:border-transparent"
             />
             <select
               value={tenureType}

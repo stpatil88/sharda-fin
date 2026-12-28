@@ -337,10 +337,10 @@ export default function LearnTrading() {
 
   return (
     <section className="py-20 bg-gray-50">
-      <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="flex items-center justify-center space-x-3 mb-6">
+          <div className="flex flex-col items-center gap-4 mb-6">
             <div className="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center">
               <BookOpen className="w-8 h-8 text-primary-600" />
             </div>
