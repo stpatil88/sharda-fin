@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import MarketStrip from "./MarketStrip";
 import PriceChart from "./PriceChart";
+import TopMovers from "./TopMovers";
 import { Empty, ErrorBox, Loading, Segmented, SourceBadge, Sparkline } from "./ui";
 import { big, fmt, pct, shortSymbol, signed, signedPct, tone } from "./format";
 import { hintFor, labelFor, renderValue } from "./fundamentals";
@@ -212,6 +213,7 @@ export default function Terminal() {
     <>
     <MarketStrip onPick={setSymbol} />
     <div className="tb-body">
+    <TopMovers onPick={setSymbol} />
     <div className="terminal" style={{ "--wl-w": `${wlOpen ? wlWidth : 0}px` }}>
       {wlOpen && (
         <>

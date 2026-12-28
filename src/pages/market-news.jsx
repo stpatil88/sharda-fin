@@ -5,7 +5,7 @@ export default function MarketNewsPage() {
   return (
     <Layout
       title="Market News India | Sharada Financial Services"
-      description="Stay updated with Indian market news, top gainers, top losers, and live index moves from Sharada Financial Services."
+      description="Stay updated with Indian market news and research updates from Sharada Financial Services."
       canonicalPath="/market-news"
     >
       <div className="pt-16">
