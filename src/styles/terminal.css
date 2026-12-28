@@ -165,3 +165,6 @@ html.dark .tb {
 .tb .thead { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding: 0 6px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .tb .thead > :first-child { text-align: left; }
 .tb .wl-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px 62px 54px; gap: 6px; }
+
+/* The market terminal keeps the compact UI font */
+.tb h1, .tb h2, .tb h3 { font-family: var(--font-ui); }
