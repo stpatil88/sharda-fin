@@ -33,15 +33,6 @@ export default function Testimonials() {
       image: '👨‍🏫'
     },
     {
-      id: 4,
-      name: 'Priyanka Patil',
-      role: 'MBA Finance',
-      location: 'Kolhapur, Maharashtra',
-      rating: 5,
-      text: 'I wanted to invest for my children\'s education. The team helped me understand SIP and created a perfect investment plan. The regular updates and market insights are very helpful.',
-      image: '👩'
-    },
-    {
       id: 5,
       name: 'Manoj Narode Patil',
       role: 'Business Owner',

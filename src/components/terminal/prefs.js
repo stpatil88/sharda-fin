@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 export function readPref(key, fallback) {
   try {
@@ -27,6 +27,19 @@ export function usePref(key, fallback) {
     return () => window.removeEventListener("tb-pref", on);
   }, [key]);
   return [value, setValue];
+}
+
+/** True while the site is in dark mode; charts redraw when it flips. */
+export function useDarkMode() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const observer = new MutationObserver(onChange);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      return () => observer.disconnect();
+    },
+    () => document.documentElement.classList.contains("dark"),
+    () => false,
+  );
 }
 
 /** Chart colours resolved from the terminal's CSS variables. */

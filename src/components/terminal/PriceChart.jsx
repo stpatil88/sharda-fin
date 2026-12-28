@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { CrosshairMode, LineStyle, createChart } from "lightweight-charts";
 import { alignTo, bollinger, ema, macd, rebase, rsi, sma } from "./indicators";
 import { fmt, big, signedPct, tone } from "./format";
-import { chartColors } from "./prefs";
+import { chartColors, useDarkMode } from "./prefs";
 
 function toSeries(candles, vals) {
   const out = [];
@@ -29,6 +29,7 @@ export default function PriceChart({ symbol, candles, compare, compareSymbol, mo
   const mainRef = useRef(null);
   const subRef = useRef(null);
   const [legend, setLegend] = useState(null);
+  const dark = useDarkMode();
 
   useEffect(() => {
     if (!mainRef.current || !candles.length) return undefined;
@@ -105,7 +106,7 @@ export default function PriceChart({ symbol, candles, compare, compareSymbol, mo
       main.remove();
       if (sub) sub.remove();
     };
-  }, [candles, compare, compareSymbol, mode, overlays, panel, levels, drawing, symbol, onAddLevel]);
+  }, [candles, compare, compareSymbol, mode, overlays, panel, levels, drawing, symbol, onAddLevel, dark]);
 
   const last = candles[candles.length - 1];
   const bar = legend || last;

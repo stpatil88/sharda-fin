@@ -5,6 +5,7 @@ import About from '../components/About';
 import Services from '../components/Services';
 import Testimonials from '../components/Testimonials';
 import MarketNews from '../components/MarketNews';
+import MarketGallery from '../components/MarketGallery';
 
 // Reads saved preferences and draws charts, so it only renders in the browser
 const Terminal = dynamic(() => import('../components/terminal/Terminal'), {
@@ -22,6 +23,7 @@ export default function Home() {
       <div className="tb pt-16">
         <Terminal />
       </div>
+      <MarketGallery />
       <Hero />
       <About />
       <Services />

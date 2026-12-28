@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { TrendingUp, TrendingDown, DollarSign, BarChart3 } from 'lucide-react';
 import { marketDataAPI } from '../utils/api';
 
@@ -37,6 +38,16 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center gradient-bg overflow-hidden">
+      {/* Stock ticker photo, kept faint so the text stays readable */}
+      <Image
+        src="https://images.unsplash.com/photo-1648275913341-7973ae7bc9b3"
+        alt=""
+        fill
+        quality={90}
+        sizes="100vw"
+        className="object-cover opacity-10 dark:opacity-25"
+      />
+
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
