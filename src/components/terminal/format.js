@@ -7,15 +7,19 @@ export function fmt(v, d = 2) {
   return v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 
-/** Compact Indian-style magnitude: Cr / L, plus T / B for very large values. */
+/** Compact Indian-style magnitude: crore and lakh. */
 export function big(v) {
   if (!isNum(v)) return NA;
   const a = Math.abs(v);
-  if (a >= 1e12) return `${(v / 1e12).toFixed(2)}T`;
-  if (a >= 1e9) return `${(v / 1e9).toFixed(2)}B`;
-  if (a >= 1e7) return `${(v / 1e7).toFixed(2)}Cr`;
-  if (a >= 1e5) return `${(v / 1e5).toFixed(2)}L`;
+  if (a >= 1e7) return `${fmt(v / 1e7, a >= 1e9 ? 0 : 2)} Cr`;
+  if (a >= 1e5) return `${fmt(v / 1e5)} L`;
   return fmt(v, 0);
+}
+
+/** "2026-06-05" or a Date to "05 Jun 2026". */
+export function day(v) {
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? NA : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 /** Ratio (0.123) to "12.30%". */

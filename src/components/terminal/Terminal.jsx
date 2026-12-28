@@ -4,7 +4,7 @@ import MarketStrip from "./MarketStrip";
 import PriceChart from "./PriceChart";
 import TopMovers from "./TopMovers";
 import { Empty, ErrorBox, Loading, Segmented, SourceBadge, Sparkline } from "./ui";
-import { big, fmt, pct, shortSymbol, signed, signedPct, tone } from "./format";
+import { big, day, fmt, pct, shortSymbol, signed, signedPct, tone } from "./format";
 import { hintFor, labelFor, renderValue } from "./fundamentals";
 import { readPref, usePref } from "./prefs";
 import { NIFTY100 } from "../../utils/nifty100";
@@ -97,6 +97,11 @@ function Watchlist({ symbol, onPick, watch, setWatch, searchRef }) {
         <Empty title={f ? "No match" : "Your watchlist is empty"}>
           {f ? "Try a different name." : "Open a stock and press Add to track it here."}
         </Empty>
+      )}
+      {!f && list.length > 0 && (
+        <div className="thead wl-row" aria-hidden="true">
+          <span>Symbol</span><span>30 days</span><span>Price</span><span>Change</span>
+        </div>
       )}
       <ul className="wl">
         {list.map((s) => {
@@ -314,13 +319,18 @@ export default function Terminal() {
             if (!rows.length) return null;
             return (
               <Panel key={g} title={g} right={<SourceBadge source="yahoo" asOf={fund.asOf} />}>
-                {rows.map(([k, v]) => <Stat key={k} label={labelFor(k)} value={renderValue(k, v)} hint={hintFor(k)} />)}
+                {rows.map(([k, v]) => (
+                  <Stat key={k} label={labelFor(k)} hint={hintFor(k)}
+                    value={k === "website" && /^https?:\/\//.test(v)
+                      ? <a href={v} target="_blank" rel="noreferrer">{v.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</a>
+                      : renderValue(k, v)} />
+                ))}
               </Panel>
             );
           })}
           {fund?.dividends?.length > 0 && (
             <Panel title="Recent dividends">
-              {fund.dividends.slice().reverse().map((d) => <Stat key={d.date} label={d.date} value={fmt(d.amount)} />)}
+              {fund.dividends.slice().reverse().map((d) => <Stat key={d.date} label={day(d.date)} value={fmt(d.amount)} />)}
             </Panel>
           )}
           {fund?.holders?.length > 0 && (

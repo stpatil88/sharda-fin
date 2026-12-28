@@ -1,11 +1,11 @@
-import { big, fmt, pct } from "./format";
+import { big, day, fmt, pct } from "./format";
 
 /** key -> [plain-English label, kind, hint] */
 export const LABELS = {
   sector: ["Sector", "txt"], industry: ["Industry", "txt"], fullTimeEmployees: ["Employees", "big"],
   country: ["Country", "txt"], website: ["Website", "txt"],
-  marketCap: ["Market cap", "big", "Total value of all shares"],
-  enterpriseValue: ["Enterprise value", "big", "Market cap + debt − cash"],
+  marketCap: ["Market cap", "inr", "Total value of all shares"],
+  enterpriseValue: ["Enterprise value", "inr", "Market cap + debt − cash"],
   trailingPE: ["P/E (trailing)", "n", "Price ÷ last 12 months earnings. Lower can mean cheaper."],
   forwardPE: ["P/E (forward)", "n", "Price ÷ expected earnings"],
   pegRatio: ["PEG", "n", "P/E adjusted for growth"],
@@ -30,7 +30,7 @@ export const LABELS = {
   heldPercentInsiders: ["Insiders hold", "pct"], heldPercentInstitutions: ["Institutions hold", "pct"],
   sharesOutstanding: ["Shares out", "big"], floatShares: ["Float", "big"],
   impliedSharesOutstanding: ["Implied shares", "big"], shortRatio: ["Short ratio", "n"],
-  recommendationKey: ["Consensus", "txt"], recommendationMean: ["Rating (1=buy, 5=sell)", "n"],
+  recommendationKey: ["Consensus", "words"], recommendationMean: ["Rating (1=buy, 5=sell)", "n"],
   numberOfAnalystOpinions: ["# analysts", "big"], targetMeanPrice: ["Target mean", "n"],
   targetHighPrice: ["Target high", "n"], targetLowPrice: ["Target low", "n"], targetMedianPrice: ["Target median", "n"],
   beta: ["Beta", "n", "Volatility vs the market. Above 1 swings more."],
@@ -52,9 +52,11 @@ export function renderValue(key, v) {
   if (v == null) return "—";
   const kind = (LABELS[key] || [null, "n"])[1];
   if (kind === "txt") return String(v);
+  if (kind === "words") return String(v).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  if (kind === "inr") return `₹${big(v)}`;
   if (kind === "big") return big(v);
   if (kind === "pct") return pct(v);
   if (kind === "rawpct") return `${Number(v).toFixed(2)}%`;
-  if (kind === "date") return new Date(v * 1000).toISOString().slice(0, 10);
+  if (kind === "date") return day(v * 1000);
   return fmt(v);
 }

@@ -10,6 +10,10 @@ function MoverList({ title, rows, onPick }) {
       {!rows ? <Loading rows={3} />
         : !rows.length ? <Empty title="No data right now" />
         : (
+          <>
+          <div className="thead movers-row" aria-hidden="true">
+            <span>Symbol</span><span>Price (₹)</span><span>Change</span><span>% Change</span>
+          </div>
           <ul className="movers-list">
             {rows.map((r) => (
               <li key={r.symbol}>
@@ -22,6 +26,7 @@ function MoverList({ title, rows, onPick }) {
               </li>
             ))}
           </ul>
+          </>
         )}
     </section>
   );
