@@ -15,7 +15,6 @@ export const CONTACT = {
   EMAIL: 'sharadafinancialofficial@gmail.com',
   ADDRESS_LINES,
   MAP_HREF: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
-  MAP_EMBED: `https://www.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`,
 };
 
 export const DEMAT_LINK = 'https://angel-one.onelink.me/Wjgr/3mc0nam3';
