@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
+  // The Docker image needs the standalone server; local and Vercel builds do not.
+  output: process.env.BUILD_STANDALONE ? 'standalone' : undefined,
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
