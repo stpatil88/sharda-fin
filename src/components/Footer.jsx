@@ -49,8 +49,10 @@ export default function Footer() {
                 <span className="break-all">{CONTACT.EMAIL}</span>
               </a>
               <div className="flex items-center space-x-3 text-gray-400">
-                <MapPin className="w-4 h-4" />
-                <span>Sahyadri, Sainagar, Kopargaon 423601, Maharashtra</span>
+                <MapPin className="w-4 h-4 flex-shrink-0" />
+                <a href={CONTACT.MAP_HREF} target="_blank" rel="noreferrer" className="hover:text-white">
+                  {CONTACT.ADDRESS_LINES.join(', ')}
+                </a>
               </div>
             </div>
           </div>

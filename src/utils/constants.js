@@ -1,11 +1,22 @@
+// Office address
+const ADDRESS_LINES = [
+  'Angel One Ltd. - Tanaji Rau Patil',
+  'Orange Color Building, Ground Floor',
+  'Sahyadri, near Sainagar',
+  'Kopargaon, Maharashtra 423601',
+];
+// What Google Maps is asked to find
+const MAP_QUERY = encodeURIComponent('Angel One Ltd Tanaji Rau Patil, Sahyadri, Sainagar, Kopargaon, Maharashtra 423601');
+
 // Business contact details
 export const CONTACT = {
   PHONE_DISPLAY: '+91 90281 23995',
   PHONE_HREF: 'tel:+919028123995',
   WHATSAPP_HREF: 'https://wa.me/919028123995',
   EMAIL: 'sharadafinancialofficial@gmail.com',
-  MAP_HREF:
-    'https://www.google.com/maps/search/?api=1&query=Sahyadri%2C+Sainagar%2C+Kopargaon+423601',
+  ADDRESS_LINES,
+  MAP_HREF: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
+  MAP_EMBED: `https://www.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`,
 };
 
 export const DEMAT_LINK = 'https://angel-one.onelink.me/Wjgr/3mc0nam3';

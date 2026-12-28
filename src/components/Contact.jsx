@@ -65,7 +65,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: 'Address',
-      details: ['Sahyadri, Sainagar', 'Kopargaon 423601, Maharashtra'],
+      details: CONTACT.ADDRESS_LINES,
       action: 'Get Directions',
       href: CONTACT.MAP_HREF
     },
@@ -263,6 +263,22 @@ export default function Contact() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Office map */}
+        <div className="card mt-12 p-0 overflow-hidden">
+          <div className="p-6">
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">Find Our Office</h3>
+            <p className="text-gray-600">{CONTACT.ADDRESS_LINES.join(', ')}</p>
+          </div>
+          <iframe
+            src={CONTACT.MAP_EMBED}
+            title="Map to our office in Kopargaon"
+            className="block w-full h-96 border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>
