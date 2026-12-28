@@ -3,7 +3,7 @@
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 20.9+ 
 - npm or yarn
 - Git
 
@@ -173,7 +173,7 @@ SharadaFinancialServices/
 - Footer with legal information
 
 ✅ **Technical Features**
-- Next.js 14 with App Router
+- Next.js 16 with Pages Router
 - Custom React hooks
 - API integration setup
 - Form validation
@@ -210,7 +210,7 @@ SharadaFinancialServices/
 ### Common Issues
 
 1. **Build Errors**
-   - Check Node.js version (18+)
+   - Check Node.js version (20.9+)
    - Clear node_modules and reinstall
    - Check for TypeScript errors
 

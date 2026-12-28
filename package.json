@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "description": "Sharada Financial Services - Empowering Smart Investments & Financial Awareness",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",
@@ -16,7 +19,7 @@
     "date-fns": "^2.30.0",
     "framer-motion": "^10.16.4",
     "lucide-react": "^0.292.0",
-    "next": "^14.0.0",
+    "next": "^16.5.3",
     "postcss": "^8.4.31",
     "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
@@ -29,8 +32,8 @@
     "@types/node": "^20.8.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "eslint": "^8.52.0",
-    "eslint-config-next": "^14.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^5.2.0"
   }
 }

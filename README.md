@@ -26,7 +26,7 @@ The following backend-driven NSE features are intentionally paused in this deplo
 
 ## Tech Stack
 
-- Next.js 14
+- Next.js 16
 - React 18
 - Tailwind CSS
 - Recharts
