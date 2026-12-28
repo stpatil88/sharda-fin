@@ -1,8 +1,7 @@
 // Office address
 const ADDRESS_LINES = [
-  'Angel One Ltd. - Tanaji Rau Patil',
   'Orange Color Building, Ground Floor',
-  'Sahyadri, near Sainagar',
+  'Sahyadri Sainagar',
   'Kopargaon, Maharashtra 423601',
 ];
 // What Google Maps is asked to find
