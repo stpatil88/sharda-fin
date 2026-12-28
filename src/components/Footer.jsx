@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { CONTACT } from '../utils/constants';
 
@@ -26,12 +27,14 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">S</span>
-              </div>
-              <span className="text-xl font-bold">Sharada Financial</span>
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Sharada Financial - Empowering Your Financial Journey"
+              width={600}
+              height={358}
+              sizes="300px"
+              className="w-full max-w-[300px] h-auto rounded-xl"
+            />
             <p className="text-gray-400 leading-relaxed">
               Empowering Smart Investments & Financial Awareness. Your trusted partner 
               for comprehensive financial services and market insights.

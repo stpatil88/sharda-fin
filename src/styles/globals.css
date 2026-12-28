@@ -106,3 +106,7 @@ html.dark select, html.dark textarea { background-color: #0f1829; color: #e8edf6
 html.dark svg [stroke="#1f4e85"] { stroke: #7fb4ef; }
 html.dark svg [fill="#1f4e85"] { fill: #7fb4ef; }
 html.dark svg [stroke="#e5e7eb"] { stroke: #27344f; }
+
+/* Light theme: dark text throughout. The footer sits on navy, so it keeps its light text. */
+html:not(.dark) :is(nav, main) :is(.text-gray-400, .text-gray-500, .text-gray-600, .text-gray-700) { color: #111827; }
+html:not(.dark) :is(main) ::placeholder { color: #4b5563; }

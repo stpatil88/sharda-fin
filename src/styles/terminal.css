@@ -2,7 +2,7 @@
 .tb {
   --bg-2: #f6f7fa; --surface: #ffffff; --surface-2: #f4f6fa; --surface-3: #e9edf4; --bg: #eef0f5;
   --line: #d6dce8; --line-soft: #e4e8f0; --grid: #eceff5;
-  --text: #11151d; --text-2: #4a5568; --text-3: #6b7587;
+  --text: #0b0f16; --text-2: #1f2937; --text-3: #374151;
   --accent: #1f4e85; --accent-ink: #ffffff; --accent-soft: rgba(31, 78, 133, 0.1);
   --up: #047857; --down: #b91c1c; --up-soft: rgba(4, 120, 87, 0.3); --down-soft: rgba(185, 28, 28, 0.3);
   --warn: #8f6d26; --info: #1a6fc4; --violet: #8a3fb8; --chart-bg: #ffffff;

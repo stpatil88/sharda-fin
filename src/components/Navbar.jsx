@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, Phone } from 'lucide-react';
 import { CONTACT } from '../utils/constants';
 import ThemeToggle from './ThemeToggle';
@@ -35,10 +36,10 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
-            <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">S</span>
-            </div>
-            <span className="text-xl font-bold text-gray-900">
+            <span className="bg-[#022445] rounded-lg px-1.5 py-1">
+              <Image src="/logo-mark.png" alt="" width={117} height={44} priority className="h-6 sm:h-10 w-auto" />
+            </span>
+            <span className="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">
               Sharada Financial
             </span>
           </Link>
