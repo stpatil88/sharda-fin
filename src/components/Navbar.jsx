@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
+import { CONTACT } from '../utils/constants';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -10,6 +11,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -26,7 +28,7 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'
+      isScrolled ? 'bg-white shadow-lg' : 'bg-white/90 backdrop-blur'
     }`}>
       <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -41,7 +43,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation - Evenly Spaced */}
-          <div className="hidden md:flex items-center flex-1 justify-evenly max-w-5xl mx-auto">
+          <div className="hidden xl:flex items-center flex-1 justify-evenly max-w-5xl mx-auto">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -54,13 +56,13 @@ export default function Navbar() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
+          <div className="hidden xl:flex items-center space-x-4 flex-shrink-0">
             <Link
-              href="tel:+917020130986"
+              href={CONTACT.PHONE_HREF}
               className="flex items-center space-x-1 text-gray-600 hover:text-primary-600 transition-colors duration-200"
             >
               <Phone className="w-4 h-4" />
-              <span className="text-sm">+91 70201 30986</span>
+              <span className="text-sm">{CONTACT.PHONE_DISPLAY}</span>
             </Link>
             <button
               onClick={() => window.open('https://angel-one.onelink.me/Wjgr/3mc0nam3', '_blank')}
@@ -73,7 +75,8 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-gray-100 transition-colors duration-200"
+            aria-label="Toggle menu"
+            className="xl:hidden p-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-gray-100 transition-colors duration-200"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -81,7 +84,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+          <div className="xl:hidden bg-white border-t border-gray-200 shadow-lg">
             <div className="px-4 py-4 space-y-3">
               {navItems.map((item) => (
                 <Link
@@ -95,12 +98,12 @@ export default function Navbar() {
               ))}
               <div className="pt-4 border-t border-gray-200 space-y-3">
                 <Link
-                  href="tel:+917020130986"
+                  href={CONTACT.PHONE_HREF}
                   className="flex items-center space-x-2 text-gray-600 hover:text-primary-600 transition-colors duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <Phone className="w-4 h-4" />
-                  <span>+91 70201 30986</span>
+                  <span>{CONTACT.PHONE_DISPLAY}</span>
                 </Link>
                 <button
                   onClick={() => {

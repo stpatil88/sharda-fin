@@ -54,9 +54,9 @@ export default function DematAccountPage() {
                   <ExternalLink className="w-5 h-5" />
                   <span>Open Account Now</span>
                 </button>
-                <button className="btn-secondary text-lg px-8 py-3">
+                <a href="#options" className="btn-secondary text-lg px-8 py-3">
                   Learn More
-                </button>
+                </a>
               </div>
             </div>
 
@@ -80,7 +80,7 @@ export default function DematAccountPage() {
         </section>
 
         {/* Main Content */}
-        <section className="py-20 bg-white">
+        <section id="options" className="scroll-mt-16 py-20 bg-white">
           <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Account Opening Options */}

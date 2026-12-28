@@ -418,14 +418,14 @@ export default function LearnTrading() {
 
           <Link href="/demat-account" className="card hover:shadow-xl transition-all duration-300 group">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
-                <Shield className="w-6 h-6 text-green-600" />
+              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center group-hover:bg-primary-200 transition-colors">
+                <Shield className="w-6 h-6 text-primary-600" />
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900">Open Demat Account</h3>
                 <p className="text-sm text-gray-600">Start your trading journey</p>
               </div>
-              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-green-600 ml-auto transition-colors" />
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-primary-600 ml-auto transition-colors" />
             </div>
           </Link>
         </div>

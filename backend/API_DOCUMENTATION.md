@@ -257,7 +257,7 @@ curl -X POST "http://localhost:8000/batch-summarize" \
 
 **API Version**: 1.0.0  
 **Last Updated**: January 2024  
-**Contact**: stpatill@gmail.com
+**Contact**: sharadafinancialofficial@gmail.com
 # API Documentation - Sharada Financial Services Backend
 
 ## 🚀 **Enhanced API Endpoints**
@@ -517,5 +517,5 @@ curl -X POST "http://localhost:8000/batch-summarize" \
 
 **API Version**: 1.0.0  
 **Last Updated**: January 2024  
-**Contact**: stpatill@gmail.com
+**Contact**: sharadafinancialofficial@gmail.com
 >>>>>>> 756fc543ca08e67528a808aa3a8621db44ab0a9e

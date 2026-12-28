@@ -1,7 +1,7 @@
 export const theme = {
     colors: {
-      primary: '#22c55e',
-      secondary: '#f59e0b',
+      primary: '#1f4e85',
+      secondary: '#b08a34',
       success: '#10b981',
       danger: '#ef4444',
       warning: '#f59e0b',

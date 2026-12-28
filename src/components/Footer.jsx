@@ -1,14 +1,6 @@
 import Link from 'next/link';
-import { 
-  Facebook, 
-  Twitter, 
-  Linkedin, 
-  Instagram, 
-  Mail, 
-  Phone, 
-  MapPin,
-  ExternalLink
-} from 'lucide-react';
+import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import { CONTACT } from '../utils/constants';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -28,24 +20,10 @@ export default function Footer() {
     { name: 'Loans', href: '/services#loans' },
   ];
 
-  const legalLinks = [
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms of Service', href: '/terms' },
-    { name: 'Disclaimer', href: '/disclaimer' },
-    { name: 'Risk Disclosure', href: '/risk-disclosure' },
-  ];
-
-  const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-  ];
-
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-primary-900 text-white">
       <div className="max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-6">
             <div className="flex items-center space-x-2">
@@ -59,18 +37,14 @@ export default function Footer() {
               for comprehensive financial services and market insights.
             </p>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-gray-400">
-                <Phone className="w-4 h-4" />
-                <span>+91 70201 30986</span>
-              </div>
-              <div className="flex items-center space-x-3 text-gray-400">
-                <Phone className="w-4 h-4" />
-                <span>+91 90281 23995</span>
-              </div>
-              <div className="flex items-center space-x-3 text-gray-400">
-                <Mail className="w-4 h-4" />
-                <span>stpatill@gmail.com</span>
-              </div>
+              <a href={CONTACT.PHONE_HREF} className="flex items-center space-x-3 text-gray-400 hover:text-white">
+                <Phone className="w-4 h-4 flex-shrink-0" />
+                <span>{CONTACT.PHONE_DISPLAY}</span>
+              </a>
+              <a href={`mailto:${CONTACT.EMAIL}`} className="flex items-center space-x-3 text-gray-400 hover:text-white">
+                <Mail className="w-4 h-4 flex-shrink-0" />
+                <span className="break-all">{CONTACT.EMAIL}</span>
+              </a>
               <div className="flex items-center space-x-3 text-gray-400">
                 <MapPin className="w-4 h-4" />
                 <span>Sahyadri, Sainagar, Kopargaon 423601, Maharashtra</span>
@@ -112,47 +86,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal & Social */}
-          <div className="space-y-6">
-            <h3 className="text-lg font-semibold">Legal</h3>
-            <ul className="space-y-3 mb-6">
-              {legalLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-white transition-colors duration-200"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div>
-              <h4 className="text-sm font-semibold mb-3">Follow Us</h4>
-              <div className="flex space-x-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-secondary-600 transition-colors duration-200"
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-gray-800 mt-12 pt-8">
+        <div className="border-t border-primary-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
               © {currentYear} Sharada Financial Services. All rights reserved.
             </div>
-            <div className="flex items-center space-x-6 text-sm text-gray-400">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-gray-400">
               <span>SEBI Registration No: INZ000161534</span>
               <span>•</span>
               <span>NSE Code: AP0397341801</span>
@@ -161,11 +103,11 @@ export default function Footer() {
             </div>
           </div>
           
-          <div className="mt-4 p-4 bg-gray-800 rounded-lg">
+          <div className="mt-4 p-4 bg-primary-800 rounded-lg">
             <div className="flex items-start space-x-3">
-              <ExternalLink className="w-5 h-5 text-yellow-400 mt-0.5" />
+              <ExternalLink className="w-5 h-5 text-secondary-300 mt-0.5 flex-shrink-0" />
               <div className="text-sm text-gray-300">
-                <p className="font-medium text-yellow-400 mb-1">Important Disclaimer</p>
+                <p className="font-medium text-secondary-300 mb-1">Important Disclaimer</p>
                 <p>
                   Investment in securities market is subject to market risks. Please read all scheme 
                   related documents carefully before investing. Past performance is not indicative of 

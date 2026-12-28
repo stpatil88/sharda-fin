@@ -417,5 +417,5 @@ CORS_ORIGINS=https://shardafin.com,https://www.shardafin.com
 
 **Status**: Ready for integration  
 **Last Updated**: January 2024  
-**Support**: stpatill@gmail.com
+**Support**: sharadafinancialofficial@gmail.com
 

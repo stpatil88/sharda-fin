@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { QrCode, ExternalLink, Smartphone } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import { DEMAT_LINK } from '../utils/constants';
 
 export default function DematAccountQR({ className = '' }) {
   const [showQR, setShowQR] = useState(false);
   
-  const angelOneLink = 'https://angel-one.onelink.me/Wjgr/3mc0nam3';
-
   const openDematAccount = () => {
-    window.open(angelOneLink, '_blank');
+    window.open(DEMAT_LINK, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -23,13 +23,7 @@ export default function DematAccountQR({ className = '' }) {
               
               {/* QR Code Image */}
               <div className="bg-white p-4 rounded-lg border-2 border-gray-200 mb-4 inline-block">
-                <div className="w-48 h-48 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <QrCode className="w-16 h-16 text-gray-400 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">QR Code</p>
-                    <p className="text-xs text-gray-400 mt-1">Scan with your phone</p>
-                  </div>
-                </div>
+                <QRCodeSVG value={DEMAT_LINK} size={192} />
               </div>
               
               <p className="text-gray-600 mb-4">

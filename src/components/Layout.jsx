@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 const DEFAULT_TITLE = 'Sharada Financial Services';
 const DEFAULT_DESCRIPTION =
   'Sharada Financial Services offers Indian market news, financial awareness content, and demat account guidance for smarter investment decisions.';
-const DEFAULT_IMAGE = '/stp.jpg';
 
 function getSiteUrl() {
   return (
@@ -19,7 +18,6 @@ export default function Layout({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   canonicalPath = '',
-  image = DEFAULT_IMAGE,
   noindex = false,
 }) {
   const siteUrl = getSiteUrl();
@@ -33,16 +31,14 @@ export default function Layout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
         <link rel="canonical" href={canonical} />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={`${siteUrl}${image}`} />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`${siteUrl}${image}`} />
       </Head>
       <div className="min-h-screen flex flex-col">
         <Navbar />

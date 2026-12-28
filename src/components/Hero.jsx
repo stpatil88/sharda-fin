@@ -3,81 +3,45 @@ import Link from 'next/link';
 import { TrendingUp, TrendingDown, DollarSign, BarChart3 } from 'lucide-react';
 import { marketDataAPI } from '../utils/api';
 
+function pickOk(result) {
+  return Object.fromEntries(
+    Object.entries(result || {}).filter(([, quote]) => quote?.status === 'ok')
+  );
+}
+
+const formatPoints = (value) =>
+  value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const signed = (value) => `${value >= 0 ? '+' : ''}${value.toFixed(2)}`;
+
 export default function Hero() {
-  const [marketData, setMarketData] = useState({
-    nifty: { value: 19500, change: 150, changePercent: 0.78 },
-    sensex: { value: 65000, change: 200, changePercent: 0.31 },
-    banknifty: { value: 45000, change: 300, changePercent: 0.67 }
-  });
+  const [quotes, setQuotes] = useState(null);
 
   useEffect(() => {
     async function loadMarketData() {
-      try {
-        console.log('[Hero] Loading market data...');
-        const quotes = await marketDataAPI.getAllIndexQuotes();
-        console.log('[Hero] Received quotes:', quotes);
-        
-        if (quotes && Object.keys(quotes).length > 0) {
-          setMarketData(prev => {
-            const updated = { ...prev };
-            
-            if (quotes.NIFTY && quotes.NIFTY.status === 'ok') {
-              updated.nifty = {
-                value: quotes.NIFTY.price || 0,
-                change: quotes.NIFTY.change || 0,
-                changePercent: quotes.NIFTY.changePercent || 0
-              };
-              console.log('[Hero] Updated NIFTY:', updated.nifty);
-            }
-            
-            if (quotes.SENSEX && quotes.SENSEX.status === 'ok') {
-              updated.sensex = {
-                value: quotes.SENSEX.price || 0,
-                change: quotes.SENSEX.change || 0,
-                changePercent: quotes.SENSEX.changePercent || 0
-              };
-              console.log('[Hero] Updated SENSEX:', updated.sensex);
-            }
-            
-            if (quotes.BANKNIFTY && quotes.BANKNIFTY.status === 'ok') {
-              updated.banknifty = {
-                value: quotes.BANKNIFTY.price || 0,
-                change: quotes.BANKNIFTY.change || 0,
-                changePercent: quotes.BANKNIFTY.changePercent || 0
-              };
-              console.log('[Hero] Updated BANKNIFTY:', updated.banknifty);
-            }
-            
-            console.log('[Hero] Final updated market data:', updated);
-            return updated;
-          });
-        } else {
-          console.warn('[Hero] No quotes received or empty response');
-        }
-      } catch (e) {
-        console.error('[Hero] Error loading market data:', e);
-      }
+      const result = await marketDataAPI.getAllIndexQuotes();
+      // Keep the last good values if a refresh fails
+      setQuotes((previous) => ({ ...previous, ...pickOk(result) }));
     }
-    
+
     loadMarketData();
-    // Auto-refresh every 60 seconds
     const interval = setInterval(loadMarketData, 60000);
     return () => clearInterval(interval);
   }, []);
 
   const tickerItems = [
-    { name: 'NIFTY 50', value: marketData.nifty.value, change: marketData.nifty.change, changePercent: marketData.nifty.changePercent },
-    { name: 'SENSEX', value: marketData.sensex.value, change: marketData.sensex.change, changePercent: marketData.sensex.changePercent },
-    { name: 'BANKNIFTY', value: marketData.banknifty.value, change: marketData.banknifty.change, changePercent: marketData.banknifty.changePercent },
-  ];
+    { key: 'NIFTY', name: 'NIFTY 50' },
+    { key: 'SENSEX', name: 'SENSEX' },
+    { key: 'BANKNIFTY', name: 'BANKNIFTY' },
+  ].map((item) => ({ ...item, quote: quotes?.[item.key] }));
 
   return (
     <section className="relative min-h-screen flex items-center gradient-bg overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
-        <div className="absolute top-40 right-10 w-72 h-72 bg-secondary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow animation-delay-4000"></div>
+        <div className="absolute top-40 right-10 w-72 h-72 bg-secondary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
+        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
       </div>
 
       <div className="relative max-w-[95%] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -133,19 +97,27 @@ export default function Hero() {
                   <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <span className="font-medium text-gray-900">{item.name}</span>
                     <div className="text-right">
-                      <div className="font-semibold text-gray-900">
-                        ₹{item.value.toLocaleString()}
-                      </div>
-                      <div className={`text-sm flex items-center ${
-                        item.change >= 0 ? 'text-financial-green' : 'text-financial-red'
-                      }`}>
-                        {item.change >= 0 ? (
-                          <TrendingUp className="w-4 h-4 mr-1" />
-                        ) : (
-                          <TrendingDown className="w-4 h-4 mr-1" />
-                        )}
-                        {item.change >= 0 ? '+' : ''}{item.change} ({item.changePercent >= 0 ? '+' : ''}{item.changePercent}%)
-                      </div>
+                      {item.quote ? (
+                        <>
+                          <div className="font-semibold text-gray-900">
+                            {formatPoints(item.quote.price)}
+                          </div>
+                          <div className={`text-sm flex items-center justify-end ${
+                            item.quote.change >= 0 ? 'text-financial-green' : 'text-financial-red'
+                          }`}>
+                            {item.quote.change >= 0 ? (
+                              <TrendingUp className="w-4 h-4 mr-1" />
+                            ) : (
+                              <TrendingDown className="w-4 h-4 mr-1" />
+                            )}
+                            {signed(item.quote.change)} ({signed(item.quote.changePercent)}%)
+                          </div>
+                        </>
+                      ) : (
+                        <div className="text-sm text-gray-500">
+                          {quotes ? 'Unavailable' : 'Loading...'}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -155,22 +127,21 @@ export default function Hero() {
             <div className="card">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
               <div className="grid grid-cols-2 gap-3">
-                <button className="p-3 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors duration-200">
-                  <div className="text-primary-600 font-medium">Market Analysis</div>
-                  <div className="text-sm text-gray-600">Get insights</div>
-                </button>
-                <button className="p-3 bg-green-50 hover:bg-green-100 rounded-lg transition-colors duration-200">
-                  <div className="text-financial-green font-medium">Portfolio</div>
-                  <div className="text-sm text-gray-600">Track investments</div>
-                </button>
-                <button className="p-3 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors duration-200">
-                  <div className="text-financial-gold font-medium">Learn</div>
-                  <div className="text-sm text-gray-600">Trading basics</div>
-                </button>
-                <button className="p-3 bg-secondary-50 hover:bg-secondary-100 rounded-lg transition-colors duration-200">
-                  <div className="text-secondary-600 font-medium">Support</div>
-                  <div className="text-sm text-gray-600">Get help</div>
-                </button>
+                {[
+                  { title: 'Market Analysis', text: 'Get insights', href: '/market-news' },
+                  { title: 'Calculators', text: 'Plan investments', href: '/services#calculators' },
+                  { title: 'Learn', text: 'Trading basics', href: '/learn-trading' },
+                  { title: 'Support', text: 'Get help', href: '/contact' },
+                ].map((action) => (
+                  <Link
+                    key={action.title}
+                    href={action.href}
+                    className="block text-center p-3 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors duration-200"
+                  >
+                    <div className="text-primary-700 font-medium">{action.title}</div>
+                    <div className="text-sm text-gray-600">{action.text}</div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

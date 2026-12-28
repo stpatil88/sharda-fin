@@ -8,12 +8,21 @@ export default function SIPCalculator() {
   const [results, setResults] = useState(null);
 
   const calculateSIP = () => {
+    if (monthlyInvestment <= 0 || annualReturn < 0 || investmentPeriod <= 0) {
+      setResults(null);
+      return;
+    }
+
     const monthlyRate = annualReturn / 100 / 12;
     const months = investmentPeriod * 12;
     
     // SIP Future Value Formula: FV = P * [((1 + r)^n - 1) / r] * (1 + r)
-    const futureValue = monthlyInvestment * 
-      (((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate));
+    const futureValue =
+      monthlyRate === 0
+        ? monthlyInvestment * months
+        : monthlyInvestment *
+          ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+          (1 + monthlyRate);
     
     const totalInvestment = monthlyInvestment * months;
     const totalReturns = futureValue - totalInvestment;

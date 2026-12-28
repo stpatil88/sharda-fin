@@ -1,3 +1,15 @@
+// Business contact details
+export const CONTACT = {
+  PHONE_DISPLAY: '+91 90281 23995',
+  PHONE_HREF: 'tel:+919028123995',
+  WHATSAPP_HREF: 'https://wa.me/919028123995',
+  EMAIL: 'sharadafinancialofficial@gmail.com',
+  MAP_HREF:
+    'https://www.google.com/maps/search/?api=1&query=Sahyadri%2C+Sainagar%2C+Kopargaon+423601',
+};
+
+export const DEMAT_LINK = 'https://angel-one.onelink.me/Wjgr/3mc0nam3';
+
 // Market Symbols
 export const MARKET_SYMBOLS = {
   NIFTY: 'NIFTY',
@@ -41,12 +53,12 @@ export const VALIDATION_RULES = {
 // Chart Configuration
 export const CHART_CONFIG = {
   COLORS: {
-    PRIMARY: '#22c55e',
-    SECONDARY: '#f59e0b',
+    PRIMARY: '#1f4e85',
+    SECONDARY: '#b08a34',
     SUCCESS: '#10b981',
     DANGER: '#ef4444',
     WARNING: '#f59e0b',
-    INFO: '#22c55e',
+    INFO: '#1f4e85',
   },
   ANIMATION_DURATION: 1000,
   RESPONSIVE: true,

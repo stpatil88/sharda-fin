@@ -8,6 +8,7 @@ import {
   ChevronRight,
   X
 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Services() {
   const [selectedService, setSelectedService] = useState(null);
@@ -15,6 +16,7 @@ export default function Services() {
   const services = [
     {
       id: 1,
+      anchor: 'demat',
       title: 'Demat Account Opening',
       description: 'Open your Demat account with Angel One - India\'s leading broker with 2+ crore downloads.',
       icon: CreditCard,
@@ -30,6 +32,7 @@ export default function Services() {
     },
     {
       id: 2,
+      anchor: 'insurance',
       title: 'Insurance Services',
       description: 'Comprehensive insurance solutions for life, health, and general insurance needs.',
       icon: Shield,
@@ -44,6 +47,7 @@ export default function Services() {
     },
     {
       id: 3,
+      anchor: 'mutual-funds',
       title: 'Mutual Funds',
       description: 'Invest in professionally managed mutual funds with expert guidance and portfolio diversification.',
       icon: TrendingUp,
@@ -58,6 +62,7 @@ export default function Services() {
     },
     {
       id: 4,
+      anchor: 'loans',
       title: 'Loans',
       description: 'Personal, home, and business loans with competitive interest rates and quick approval.',
       icon: DollarSign,
@@ -72,6 +77,7 @@ export default function Services() {
     },
     {
       id: 5,
+      anchor: 'research',
       title: 'Financial Research',
       description: 'In-depth market analysis, company research, and investment recommendations.',
       icon: BarChart3,
@@ -82,7 +88,8 @@ export default function Services() {
         'Technical analysis',
         'Investment recommendations'
       ],
-      cta: 'View Research'
+      cta: 'View Research',
+      href: '/market-news'
     }
   ];
 
@@ -103,7 +110,8 @@ export default function Services() {
           {services.map((service) => (
             <div
               key={service.id}
-              className="card hover:shadow-xl transition-all duration-300 cursor-pointer group"
+              id={service.anchor}
+              className="scroll-mt-20 card hover:shadow-xl transition-all duration-300 cursor-pointer group"
               onClick={() => setSelectedService(service)}
             >
               <div className="flex items-start space-x-4 mb-4">
@@ -169,16 +177,23 @@ export default function Services() {
                 </div>
 
                 <div className="flex space-x-4">
-                  <button 
-                    className="btn-primary flex-1"
-                    onClick={() => {
-                      if (selectedService.link) {
-                        window.open(selectedService.link, '_blank');
-                      }
-                    }}
-                  >
-                    {selectedService.cta}
-                  </button>
+                  {selectedService.link ? (
+                    <a
+                      href={selectedService.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-primary flex-1 text-center"
+                    >
+                      {selectedService.cta}
+                    </a>
+                  ) : (
+                    <Link
+                      href={selectedService.href || '/contact'}
+                      className="btn-primary flex-1 text-center"
+                    >
+                      {selectedService.cta}
+                    </Link>
+                  )}
                   <button
                     onClick={() => setSelectedService(null)}
                     className="btn-secondary px-6"

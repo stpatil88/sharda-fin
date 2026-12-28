@@ -112,8 +112,11 @@ export async function getTopMovers(symbols, limit = 10) {
   );
 
   return {
-    gainers: sorted.slice(0, limit),
-    losers: [...sorted].reverse().slice(0, limit),
+    gainers: sorted.filter((quote) => quote.changePercent > 0).slice(0, limit),
+    losers: sorted
+      .filter((quote) => quote.changePercent < 0)
+      .reverse()
+      .slice(0, limit),
     asOf: new Date().toISOString(),
   };
 }

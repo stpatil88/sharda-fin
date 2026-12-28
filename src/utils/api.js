@@ -72,7 +72,9 @@ export const marketDataAPI = {
 
     try {
       const response = await apiClient.get('/api/market/indices');
-      setCachedData(cacheKey, response.data);
+      if (Object.values(response.data || {}).some((quote) => quote?.status === 'ok')) {
+        setCachedData(cacheKey, response.data);
+      }
       return response.data;
     } catch (error) {
       console.error('[API] All index quotes fetch error:', error);
@@ -80,9 +82,9 @@ export const marketDataAPI = {
     }
   },
 
-  getTopGainers: async (limit = 10) => {
+  getTopGainers: async (limit = 10, { force = false } = {}) => {
     const cacheKey = `${STORAGE_KEYS.MARKET_DATA_CACHE}_gainers_${limit}`;
-    const cached = getCachedData(cacheKey, CACHE_DURATION.MARKET_DATA);
+    const cached = !force && getCachedData(cacheKey, CACHE_DURATION.MARKET_DATA);
     if (cached) {
       return cached;
     }
@@ -92,7 +94,7 @@ export const marketDataAPI = {
         params: { limit },
       });
       const gainers = response.data?.gainers || [];
-      setCachedData(cacheKey, gainers);
+      if (gainers.length) setCachedData(cacheKey, gainers);
       return gainers;
     } catch (error) {
       console.error('[API] Top gainers fetch error:', error);
@@ -100,9 +102,9 @@ export const marketDataAPI = {
     }
   },
 
-  getTopLosers: async (limit = 10) => {
+  getTopLosers: async (limit = 10, { force = false } = {}) => {
     const cacheKey = `${STORAGE_KEYS.MARKET_DATA_CACHE}_losers_${limit}`;
-    const cached = getCachedData(cacheKey, CACHE_DURATION.MARKET_DATA);
+    const cached = !force && getCachedData(cacheKey, CACHE_DURATION.MARKET_DATA);
     if (cached) {
       return cached;
     }
@@ -112,7 +114,7 @@ export const marketDataAPI = {
         params: { limit },
       });
       const losers = response.data?.losers || [];
-      setCachedData(cacheKey, losers);
+      if (losers.length) setCachedData(cacheKey, losers);
       return losers;
     } catch (error) {
       console.error('[API] Top losers fetch error:', error);
@@ -140,9 +142,9 @@ export const nseDataAPI = {
 };
 
 export const newsAPI = {
-  getMarketNews: async (limit = 10) => {
+  getMarketNews: async (limit = 10, { force = false } = {}) => {
     const cacheKey = `${STORAGE_KEYS.NEWS_CACHE}_market_${limit}`;
-    const cached = getCachedData(cacheKey, CACHE_DURATION.NEWS);
+    const cached = !force && getCachedData(cacheKey, CACHE_DURATION.NEWS);
     if (cached) {
       return cached;
     }
@@ -152,7 +154,7 @@ export const newsAPI = {
         params: { limit },
       });
       const articles = response.data?.articles || [];
-      setCachedData(cacheKey, articles);
+      if (articles.length) setCachedData(cacheKey, articles);
       return articles;
     } catch (error) {
       console.error('News fetch error:', error);

@@ -9,6 +9,11 @@ export default function FDCalculator() {
   const [results, setResults] = useState(null);
 
   const calculateFD = () => {
+    if (principal <= 0 || interestRate < 0 || tenure <= 0) {
+      setResults(null);
+      return;
+    }
+
     const rate = interestRate / 100;
     let time;
     

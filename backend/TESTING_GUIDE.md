@@ -404,7 +404,7 @@ Once backend testing is complete:
 - Review `API_DOCUMENTATION.md`
 - Test individual endpoints with curl
 - Use Swagger UI for interactive testing
-- Contact: stpatill@gmail.com
+- Contact: sharadafinancialofficial@gmail.com
 
 =======
 # Backend API Testing Guide
@@ -812,6 +812,6 @@ Once backend testing is complete:
 - Review `API_DOCUMENTATION.md`
 - Test individual endpoints with curl
 - Use Swagger UI for interactive testing
-- Contact: stpatill@gmail.com
+- Contact: sharadafinancialofficial@gmail.com
 
 >>>>>>> 756fc543ca08e67528a808aa3a8621db44ab0a9e

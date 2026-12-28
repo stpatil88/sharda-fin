@@ -225,8 +225,8 @@ Check the console output for error messages. The API includes detailed error han
 ## 📞 Support
 
 For issues and questions:
-- Email: stpatill@gmail.com
-- Phone: +91 70201 30986
+- Email: sharadafinancialofficial@gmail.com
+- Phone: +91 90281 23995
 
 ## 📄 License
 

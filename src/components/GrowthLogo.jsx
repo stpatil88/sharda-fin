@@ -24,8 +24,8 @@ export default function GrowthLogo({ className = '', size = 120 }) {
         {/* Grid lines */}
         <defs>
           <linearGradient id="growthGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#22c55e" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+            <stop offset="0%" stopColor="#1f4e85" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#1f4e85" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -53,7 +53,7 @@ export default function GrowthLogo({ className = '', size = 120 }) {
         <path
           d={pathData}
           fill="none"
-          stroke="#22c55e"
+          stroke="#1f4e85"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -66,7 +66,7 @@ export default function GrowthLogo({ className = '', size = 120 }) {
             cx={point.x}
             cy={point.y}
             r="3"
-            fill="#22c55e"
+            fill="#1f4e85"
             stroke="#ffffff"
             strokeWidth="2"
           />
@@ -76,13 +76,13 @@ export default function GrowthLogo({ className = '', size = 120 }) {
         <g transform="translate(75, 20)">
           <path
             d="M 0 10 L 6 4 L 12 10 L 10 10 L 10 14 L 2 14 L 2 10 Z"
-            fill="#22c55e"
+            fill="#1f4e85"
           />
         </g>
       </svg>
 
       {/* Floating badge with growth indicator */}
-      <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold shadow-lg animate-pulse">
+      <div className="absolute -top-2 -right-2 bg-secondary-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold shadow-lg">
         ↑
       </div>
     </div>

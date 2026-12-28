@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Send, Phone, Mail, MapPin, Clock, CheckCircle } from 'lucide-react';
+import { CONTACT, DEMAT_LINK } from '../utils/constants';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,7 +10,6 @@ export default function Contact() {
     service: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const services = [
@@ -28,48 +28,53 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    // Simulate API call - replace with actual EmailJS or Telegram integration
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
-        message: ''
-      });
-    }, 2000);
+    // There is no mail server, so hand the message to the visitor's email app.
+    const subject = `Website enquiry: ${formData.service || 'General Inquiry'}`;
+    const body = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone || '-'}`,
+      '',
+      formData.message,
+    ].join('\n');
+
+    window.location.href = `mailto:${CONTACT.EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setIsSubmitted(true);
   };
 
   const contactInfo = [
     {
       icon: Phone,
       title: 'Phone',
-      details: ['+91 70201 30986', '+91 90281 23995'],
-      action: 'Call Now'
+      details: [CONTACT.PHONE_DISPLAY],
+      action: 'Call Now',
+      href: CONTACT.PHONE_HREF
     },
     {
       icon: Mail,
       title: 'Email',
-      details: ['stpatill@gmail.com'],
-      action: 'Send Email'
+      details: [CONTACT.EMAIL],
+      action: 'Send Email',
+      href: `mailto:${CONTACT.EMAIL}`
     },
     {
       icon: MapPin,
       title: 'Address',
       details: ['Sahyadri, Sainagar', 'Kopargaon 423601, Maharashtra'],
-      action: 'Get Directions'
+      action: 'Get Directions',
+      href: CONTACT.MAP_HREF
     },
     {
       icon: Clock,
       title: 'Business Hours',
       details: ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 9:00 AM - 2:00 PM'],
-      action: 'Schedule Call'
+      action: 'Schedule Call',
+      href: CONTACT.PHONE_HREF
     }
   ];
 
@@ -80,17 +85,17 @@ export default function Contact() {
           <div className="card">
             <CheckCircle className="w-16 h-16 text-financial-green mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Thank You for Your Inquiry!
+              Almost done: press Send in your email app
             </h2>
             <p className="text-gray-600 mb-6">
-              We have received your message and will get back to you within 24 hours. 
-              Our team will contact you to discuss your requirements.
+              We opened a pre-filled email for you. Your enquiry reaches us only after
+              you send it. If nothing opened, write to {CONTACT.EMAIL} or call {CONTACT.PHONE_DISPLAY}.
             </p>
             <button
               onClick={() => setIsSubmitted(false)}
               className="btn-primary"
             >
-              Send Another Message
+              Back To The Form
             </button>
           </div>
         </div>
@@ -198,20 +203,10 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full btn-primary flex items-center justify-center space-x-2"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5" />
-                    <span>Send Message</span>
-                  </>
-                )}
+                <Send className="w-5 h-5" />
+                <span>Send Message</span>
               </button>
             </form>
           </div>
@@ -226,14 +221,19 @@ export default function Contact() {
                     <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
                       <info.icon className="w-6 h-6 text-primary-600" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <h4 className="font-semibold text-gray-900 mb-2">{info.title}</h4>
                       {info.details.map((detail, idx) => (
-                        <p key={idx} className="text-gray-600 mb-1">{detail}</p>
+                        <p key={idx} className="text-gray-600 mb-1 [overflow-wrap:anywhere]">{detail}</p>
                       ))}
-                      <button className="text-primary-600 hover:text-primary-700 text-sm font-medium mt-2">
+                      <a
+                        href={info.href}
+                        target={info.href.startsWith('http') ? '_blank' : undefined}
+                        rel="noreferrer"
+                        className="inline-block text-primary-600 hover:text-primary-700 text-sm font-medium mt-2"
+                      >
                         {info.action}
-                      </button>
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -244,17 +244,22 @@ export default function Contact() {
               <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h3>
               <div className="space-y-3">
                 <button 
-                  onClick={() => window.open('https://angel-one.onelink.me/Wjgr/3mc0nam3', '_blank')}
+                  onClick={() => window.open(DEMAT_LINK, '_blank', 'noopener,noreferrer')}
                   className="w-full btn-primary"
                 >
                   Open Demat Account
                 </button>
-                <button className="w-full btn-secondary">
+                <a href={CONTACT.PHONE_HREF} className="block text-center w-full btn-secondary">
                   Schedule a Free Consultation
-                </button>
-                <button className="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200">
+                </a>
+                <a
+                  href={CONTACT.WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block text-center w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200"
+                >
                   WhatsApp Us
-                </button>
+                </a>
               </div>
             </div>
           </div>

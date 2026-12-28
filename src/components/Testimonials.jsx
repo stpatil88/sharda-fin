@@ -18,7 +18,7 @@ export default function Testimonials() {
       id: 2,
       name: 'Hemanth Surale',
       role: 'Software Engineer',
-      location: 'Ontorio, Canada',
+      location: 'Ontario, Canada',
       rating: 5,
       text: 'I opened my Demat account through Sharada Financial Services and the process was seamless. The guidance on mutual funds and SIP investments has been excellent. Highly recommend their services!',
       image: '👩‍💻'
@@ -170,7 +170,7 @@ export default function Testimonials() {
               className={`card cursor-pointer transition-all duration-300 ${
                 index === currentIndex
                   ? 'ring-2 ring-primary-500 shadow-xl scale-105'
-                  : 'hover:shadow-lg hover:scale-102'
+                  : 'hover:shadow-lg hover:scale-[1.02]'
               }`}
             >
               <div className="flex items-center space-x-3 mb-3">

@@ -5,7 +5,7 @@ function normalizeArticle(article, index) {
     id: `${article.uuid || article.url || article.title || index}`,
     titleEn: article.title || 'Untitled article',
     source: article.source || 'Unknown source',
-    url: article.url || '#',
+    url: article.url || '',
     category: article.entities?.[0]?.type || 'Market Update',
     publishedAt: article.published_at || new Date().toISOString(),
   };

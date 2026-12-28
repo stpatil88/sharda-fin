@@ -8,13 +8,13 @@ export default function MarketNews() {
   const [topLosers, setTopLosers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const loadData = async () => {
+  const loadData = async (options) => {
     try {
       setLoading(true);
       const [newsItems, gainersData, losersData] = await Promise.all([
-        newsAPI.getMarketNews(10),
-        marketDataAPI.getTopGainers(10),
-        marketDataAPI.getTopLosers(10),
+        newsAPI.getMarketNews(10, options),
+        marketDataAPI.getTopGainers(10, options),
+        marketDataAPI.getTopLosers(10, options),
       ]);
       setNews(newsItems);
       setTopGainers(gainersData || []);
@@ -89,7 +89,7 @@ export default function MarketNews() {
             <div className="flex items-center justify-between">
               <h3 className="text-2xl font-bold text-gray-900">Latest News</h3>
               <button
-                onClick={loadData}
+                onClick={() => loadData({ force: true })}
                 className="flex items-center space-x-2 text-primary-600 hover:text-primary-700 transition-colors duration-200"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -122,7 +122,7 @@ export default function MarketNews() {
                           onClick={() =>
                             shareToWhatsApp(article.titleEn || '', article.url || window.location.href)
                           }
-                          className="flex items-center space-x-1 text-green-600 hover:text-green-700 transition-colors duration-200"
+                          className="flex items-center space-x-1 text-primary-600 hover:text-primary-700 transition-colors duration-200"
                         >
                           <Share2 className="w-4 h-4" />
                           <span className="text-sm">Share</span>

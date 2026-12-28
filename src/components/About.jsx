@@ -1,6 +1,5 @@
 import { Target, Eye, Users, Award, Briefcase, GraduationCap } from 'lucide-react';
 import GrowthLogo from './GrowthLogo';
-import Image from 'next/image';
 
 export default function About() {
   const stats = [
@@ -125,24 +124,9 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            {/* Founder Image */}
-            <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <Image
-                  src="/stp.jpg"
-                  alt="Founder of Sharada Financial Services"
-                  width={600}
-                  height={800}
-                  className="w-full h-auto object-cover"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-              </div>
-            </div>
-
+          <div className="max-w-4xl mx-auto">
             {/* Founder Information */}
-            <div className="space-y-6">
+            <div className="card space-y-6">
               <div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">
                   Founder & CEO

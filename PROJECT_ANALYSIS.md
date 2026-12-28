@@ -385,5 +385,5 @@ sharda-fin/
 
 **Last Updated:** January 2024  
 **Status:** Ready for testing and integration  
-**Contact:** stpatill@gmail.com
+**Contact:** sharadafinancialofficial@gmail.com
 
