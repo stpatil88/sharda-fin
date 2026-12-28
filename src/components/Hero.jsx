@@ -40,7 +40,7 @@ export default function Hero() {
     <section className="relative gradient-bg overflow-hidden">
       {/* Stock ticker photo, kept faint so the text stays readable */}
       <Image
-        src="https://images.unsplash.com/photo-1648275913341-7973ae7bc9b3"
+        src="https://images.unsplash.com/photo-1649003515353-c58a239cf662"
         alt=""
         fill
         quality={90}

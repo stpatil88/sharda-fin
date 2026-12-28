@@ -3,20 +3,20 @@ import Image from 'next/image';
 // Free-to-use photos from unsplash.com
 const PHOTOS = [
   {
-    src: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3',
-    alt: 'Candlestick chart with moving averages on a dark screen',
+    src: 'https://images.unsplash.com/photo-1745270917233-65e776a47547',
+    alt: 'Green and red candlestick chart climbing on a dark screen',
     title: 'Track the market',
     text: 'Live prices, charts and indicators in one place.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1689582236730-fa3076847f45',
-    alt: 'Bronze bull statue on a city street',
+    src: 'https://images.unsplash.com/photo-1707761918029-1295034aa31e',
+    alt: 'Calculator on a desk beside printed and on-screen financial charts',
     title: 'Invest for growth',
     text: 'Plan SIPs and mutual funds for long-term goals.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1563986768711-b3bde3dc821e',
-    alt: 'Laptop showing a trading dashboard on a wooden table',
+    src: 'https://images.unsplash.com/photo-1645226880663-81561dcab0ae',
+    alt: 'Hand holding a phone in front of a large blue stock chart',
     title: 'Trade from anywhere',
     text: 'Open a Demat account and start online.',
   },
