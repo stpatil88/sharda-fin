@@ -3,8 +3,8 @@ import GrowthLogo from './GrowthLogo';
 
 export default function About() {
   const stats = [
-    { icon: Users, label: 'More than 700 Users', value: '700+' },
-    { icon: Award, label: 'Years Experience', value: '6+' },
+    { icon: Users, label: 'More than 1200 Users', value: '1200+' },
+    { icon: Award, label: 'Years Experience', value: '9+' },
     { icon: Target, label: 'SEBI Registration', value: 'INZ000161534' },
     { icon: Eye, label: 'Market Insights', value: 'Daily' },
   ];
@@ -135,7 +135,7 @@ export default function About() {
                   Sharada Financial Services
                 </p>
                 <p className="text-gray-700 leading-relaxed">
-                  With over 6 years of experience in the financial markets, our founder has been 
+                  With over 9 years of experience in the financial markets, our founder has been 
                   instrumental in building Sharada Financial Services into a trusted name in the 
                   Indian financial services industry. His vision is to democratize financial 
                   knowledge and make investment opportunities accessible to everyone.
@@ -149,7 +149,7 @@ export default function About() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">Experience</h4>
-                    <p className="text-sm text-gray-600">6+ Years in Financial Markets</p>
+                    <p className="text-sm text-gray-600">9+ Years in Financial Markets</p>
                   </div>
                 </div>
 
@@ -179,7 +179,7 @@ export default function About() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">Community</h4>
-                    <p className="text-sm text-gray-600">700+ Active Users</p>
+                    <p className="text-sm text-gray-600">1200+ Active Users</p>
                   </div>
                 </div>
               </div>
