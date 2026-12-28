@@ -91,10 +91,11 @@
 .tb .tm-main { flex: 1; min-width: 0; display: grid; gap: 12px; }
 .tb .wl { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
 .tb .wl li + li { border-top: 1px solid var(--line-soft); }
-.tb .wl button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 46px 62px 54px; gap: 6px; align-items: center; text-align: left; background: transparent; border: 0; color: var(--text); padding: 7px 6px; cursor: pointer; border-radius: 6px; font: inherit; }
+.tb .wl button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 36px 56px 50px; gap: 6px; align-items: center; text-align: left; background: transparent; border: 0; color: var(--text); padding: 7px 6px; cursor: pointer; border-radius: 6px; font: inherit; }
 .tb .wl button:hover { background: var(--surface-3); }
 .tb .wl button.on { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
-.tb .wl-s { font-weight: 700; letter-spacing: 0.01em; font-size: 12.5px; }
+.tb .wl-s { font-weight: 700; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tb .wl .spark { width: 100%; }
 .tb .wl-p { font-size: 12px; text-align: right; } .tb .wl-c { font-size: 11.5px; min-width: 54px; text-align: right; }
 
 .tb .quote-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -140,12 +141,6 @@
 @media (prefers-reduced-motion: reduce) { .tb * { animation: none !important; transition: none !important; } }
 
 .tb .movers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.tb .movers-list { list-style: none; margin: 0; padding: 0; }
-.tb .movers-list li + li { border-top: 1px solid var(--line-soft); }
-.tb .movers-row, .tb .movers-list button { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 8px; }
-.tb .movers-list button { width: 100%; align-items: center; text-align: right; background: transparent; border: 0; border-radius: 6px; color: var(--text); padding: 6px; cursor: pointer; font: inherit; font-size: 12.5px; }
-.tb .movers-list button:hover { background: var(--surface-3); }
-.tb .movers-list .wl-s { text-align: left; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 800px) { .tb .movers { grid-template-columns: 1fr; } }
 
 html.dark .tb {
@@ -164,7 +159,23 @@ html.dark .tb {
 .tb .thead.wl-row { overflow: hidden; flex: none; }
 .tb .thead { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding: 0 6px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .tb .thead > :first-child { text-align: left; }
-.tb .wl-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px 62px 54px; gap: 6px; }
+.tb .wl-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px 56px 50px; gap: 6px; }
 
 /* The market terminal keeps the compact UI font */
 .tb h1, .tb h2, .tb h3 { font-family: var(--font-ui); }
+
+/* Gainers and losers tables */
+.tb .num { font-family: var(--font-ui); letter-spacing: 0; }
+.tb .movers-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border: 1px solid var(--line); }
+.tb .movers-table th, .tb .movers-table td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line-soft); }
+.tb .movers-table tr > :first-child { text-align: left; }
+.tb .movers-table thead th { background: var(--head-bg); color: var(--head-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 0; }
+.tb .movers-table td { font-weight: 600; }
+.tb .movers-table tbody tr { cursor: pointer; }
+.tb .movers-table tbody tr:nth-child(even) { background: var(--surface-2); }
+.tb .movers-table tbody tr:hover { background: var(--surface-3); }
+.tb .movers-table th button { background: none; border: 0; padding: 0; cursor: pointer; font: 700 13px var(--font-ui); color: var(--head-text); }
+@media (max-width: 420px) { .tb .movers-table th, .tb .movers-table td { padding: 7px 6px; font-size: 12px; } .tb .movers-table thead th { font-size: 10px; letter-spacing: 0.02em; } }
+.tb { --head-bg: #0b2447; --head-ink: #ffffff; --head-text: #0b2447; }
+html:not(.dark) .tb { --up: #036240; --down: #991b1b; }
+html.dark .tb { --head-bg: #22345a; --head-ink: #f1f5fb; --head-text: #f1f5fb; }
