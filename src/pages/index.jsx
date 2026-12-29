@@ -3,7 +3,6 @@ import Layout from '../components/Layout';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Services from '../components/Services';
-import Testimonials from '../components/Testimonials';
 import MarketNews from '../components/MarketNews';
 import MarketGallery from '../components/MarketGallery';
 
@@ -27,7 +26,6 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Testimonials />
       <MarketNews />
     </Layout>
   );
