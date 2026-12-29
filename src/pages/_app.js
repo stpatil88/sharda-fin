@@ -6,7 +6,7 @@ export default function App({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <meta name="theme-color" content="#0f2540" />
+        <meta name="theme-color" content="#141414" />
       </Head>
       <Component {...pageProps} />
     </>

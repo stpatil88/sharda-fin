@@ -170,7 +170,7 @@ export default function FDCalculator() {
         {/* Calculate Button */}
         <button
           onClick={calculateFD}
-          className="w-full btn-primary py-3 text-lg font-semibold bg-secondary-600 hover:bg-secondary-700"
+          className="w-full btn-primary py-3 text-lg font-semibold"
         >
           Calculate FD Returns
         </button>

@@ -37,35 +37,29 @@ export default function Hero() {
   ].map((item) => ({ ...item, quote: quotes?.[item.key] }));
 
   return (
-    <section className="relative gradient-bg overflow-hidden">
-      {/* Stock ticker photo, kept faint so the text stays readable */}
+    <section className="relative bg-primary-900 overflow-hidden">
+      {/* Full-colour skyline photo, shaded so the white text stays readable */}
       <Image
-        src="https://images.unsplash.com/photo-1649003515353-c58a239cf662"
+        src="https://images.unsplash.com/photo-1632938716232-a634d442b763"
         alt=""
         fill
         quality={90}
         sizes="100vw"
-        className="object-cover opacity-10 dark:opacity-25"
+        className="object-cover"
       />
-
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
-        <div className="absolute top-40 right-10 w-72 h-72 bg-secondary-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse-slow"></div>
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
                 Empowering Smart
-                <span className="text-gradient block">Investments</span>
-                <span className="text-gray-700 block">& Financial Awareness</span>
+                <span className="text-accent block">Investments</span>
+                <span className="block">& Financial Awareness</span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">
+              <p className="text-xl text-gray-100 leading-relaxed">
                 Get live market data, expert insights, and comprehensive financial services 
                 to make informed investment decisions in Indian markets.
               </p>
@@ -74,26 +68,26 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row gap-4">
               <button 
                 onClick={() => window.open('https://angel-one.onelink.me/Wjgr/3mc0nam3', '_blank')}
-                className="btn-primary text-lg px-8 py-3"
+                className="btn-primary text-lg px-8 py-3 whitespace-nowrap"
               >
                 Open Demat Account
               </button>
-              <Link href="/learn-trading" className="btn-secondary text-lg px-8 py-3 inline-block text-center">
+              <Link href="/learn-trading" className="btn-secondary text-lg px-8 py-3 whitespace-nowrap inline-block text-center">
                 Learn About Trading
               </Link>
             </div>
 
-            <div className="flex items-center space-x-8 text-sm text-gray-600">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-white">
               <div className="flex items-center space-x-2">
-                <BarChart3 className="w-5 h-5 text-primary-600" />
+                <BarChart3 className="w-5 h-5 text-accent" />
                 <span>Live Market Data</span>
               </div>
               <div className="flex items-center space-x-2">
-                <TrendingUp className="w-5 h-5 text-financial-green" />
+                <TrendingUp className="w-5 h-5 text-accent" />
                 <span>Expert Analysis</span>
               </div>
               <div className="flex items-center space-x-2">
-                <DollarSign className="w-5 h-5 text-financial-gold" />
+                <DollarSign className="w-5 h-5 text-accent" />
                 <span>Financial Services</span>
               </div>
             </div>

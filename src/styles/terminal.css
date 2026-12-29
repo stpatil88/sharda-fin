@@ -3,11 +3,11 @@
   --bg-2: #f6f7fa; --surface: #ffffff; --surface-2: #f4f6fa; --surface-3: #e9edf4; --bg: #eef0f5;
   --line: #d6dce8; --line-soft: #e4e8f0; --grid: #eceff5;
   --text: #0b0f16; --text-2: #1f2937; --text-3: #374151;
-  --accent: #1f4e85; --accent-ink: #ffffff; --accent-soft: rgba(31, 78, 133, 0.1);
+  --accent: #047347; --accent-ink: #ffffff; --accent-soft: rgba(2, 227, 137, 0.16);
   --up: #047857; --down: #b91c1c; --up-soft: rgba(4, 120, 87, 0.3); --down-soft: rgba(185, 28, 28, 0.3);
   --warn: #8f6d26; --info: #1a6fc4; --violet: #8a3fb8; --chart-bg: #ffffff;
   --shadow: 0 1px 2px rgba(17, 21, 29, 0.05), 0 10px 24px -14px rgba(17, 21, 29, 0.25);
-  --glow: 0 0 0 1px rgba(31, 78, 133, 0.4);
+  --glow: 0 0 0 1px rgba(4, 115, 71, 0.4);
   --font-ui: 'Inter', system-ui, sans-serif; --font-display: var(--font-ui);
   --font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
   --r: 10px;
@@ -148,14 +148,14 @@
 @media (max-width: 800px) { .tb .movers { grid-template-columns: 1fr; } }
 
 html.dark .tb {
-  --bg-2: #111a2c; --surface: #131c2e; --surface-2: #1a2540; --surface-3: #222f4d; --bg: #0b1220;
-  --line: #2b3956; --line-soft: #222e49; --grid: #1d2740;
-  --text: #e8edf6; --text-2: #a9b5c9; --text-3: #8290aa;
-  --accent: #7fb4ef; --accent-ink: #0b1220; --accent-soft: rgba(127, 180, 239, 0.16);
+  --bg-2: #141414; --surface: #181818; --surface-2: #202020; --surface-3: #2a2a2a; --bg: #0e0e0e;
+  --line: #333333; --line-soft: #2a2a2a; --grid: #222222;
+  --text: #ededed; --text-2: #b3b3b3; --text-3: #8a8a8a;
+  --accent: #02e389; --accent-ink: #0e0e0e; --accent-soft: rgba(2, 227, 137, 0.16);
   --up: #34d399; --down: #f87171; --up-soft: rgba(52, 211, 153, 0.35); --down-soft: rgba(248, 113, 113, 0.35);
-  --warn: #dcc385; --info: #4fb3ff; --violet: #c79cf0; --chart-bg: #131c2e;
+  --warn: #dcc385; --info: #4fb3ff; --violet: #c79cf0; --chart-bg: #181818;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7);
-  --glow: 0 0 0 1px rgba(127, 180, 239, 0.4);
+  --glow: 0 0 0 1px rgba(2, 227, 137, 0.4);
 }
 
 /* Column headings for the stock tables; widths match the rows underneath */
@@ -180,6 +180,6 @@ html.dark .tb {
 .tb .movers-table tbody tr:hover { background: var(--surface-3); }
 .tb .movers-table th button { background: none; border: 0; padding: 0; cursor: pointer; font: 700 13px var(--font-ui); color: var(--head-text); }
 @media (max-width: 420px) { .tb .movers-table th, .tb .movers-table td { padding: 7px 6px; font-size: 12px; } .tb .movers-table thead th { font-size: 10px; letter-spacing: 0.02em; } }
-.tb { --head-bg: #0b2447; --head-ink: #ffffff; --head-text: #0b2447; }
+.tb { --head-bg: #141414; --head-ink: #ffffff; --head-text: #141414; }
 html:not(.dark) .tb { --up: #036240; --down: #991b1b; }
-html.dark .tb { --head-bg: #22345a; --head-ink: #f1f5fb; --head-text: #f1f5fb; }
+html.dark .tb { --head-bg: #262626; --head-ink: #fafafa; --head-text: #fafafa; }
