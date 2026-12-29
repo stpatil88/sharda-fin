@@ -36,9 +36,12 @@ function MoverList({ title, rows, onPick }) {
 }
 
 export default function TopMovers({ onPick }) {
+  const [open, setOpen] = useState(false);
   const [movers, setMovers] = useState({ gainers: null, losers: null });
 
+  // Fetch only while the tables are open
   useEffect(() => {
+    if (!open) return undefined;
     let live = true;
     const load = async () => {
       const [gainers, losers] = await Promise.all([
@@ -50,12 +53,18 @@ export default function TopMovers({ onPick }) {
     load();
     const timer = setInterval(load, 600000);
     return () => { live = false; clearInterval(timer); };
-  }, []);
+  }, [open]);
 
   return (
-    <div className="movers">
-      <MoverList title="Top gainers" rows={movers.gainers} onPick={onPick} />
-      <MoverList title="Top losers" rows={movers.losers} onPick={onPick} />
+    <div className="movers-wrap">
+      <button type="button" className="btn movers-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="top-movers">
+        <span>Top gainers &amp; losers</span>
+        <span aria-hidden="true">{open ? "▲" : "▼"}</span>
+      </button>
+      <div id="top-movers" className="movers" hidden={!open}>
+        <MoverList title="Top gainers" rows={movers.gainers} onPick={onPick} />
+        <MoverList title="Top losers" rows={movers.losers} onPick={onPick} />
+      </div>
     </div>
   );
 }

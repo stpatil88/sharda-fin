@@ -140,7 +140,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .tb * { animation: none !important; transition: none !important; } }
 
-.tb .movers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.tb .movers-wrap { margin-bottom: 12px; }
+.tb .movers-toggle { width: 100%; justify-content: space-between; padding: 11px 14px; background: var(--head-bg); color: var(--head-ink); border-color: transparent; }
+.tb .movers-toggle:hover { background: var(--head-bg); filter: brightness(1.2); }
+.tb .movers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.tb .movers[hidden] { display: none; }
 @media (max-width: 800px) { .tb .movers { grid-template-columns: 1fr; } }
 
 html.dark .tb {
